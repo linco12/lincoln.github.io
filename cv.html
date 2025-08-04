@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lincoln Motiwa Casette - Systems Administrator CV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .cv-container {
+            max-width: 210mm;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .name {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .title {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.95em;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 0;
+        }
+        
+        .sidebar {
+            background: #f8f9fa;
+            padding: 30px 25px;
+            border-right: 3px solid #3498db;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            position: relative;
+            padding-bottom: 8px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            border-radius: 2px;
+        }
+        
+        .sidebar .section-title {
+            color: #2c3e50;
+            font-size: 1.2em;
+        }
+        
+        .sidebar .section-title::after {
+            width: 30px;
+            height: 2px;
+        }
+        
+        .profile-text {
+            text-align: justify;
+            font-size: 1.05em;
+            line-height: 1.7;
+            color: #555;
+        }
+        
+        .experience-item, .education-item, .project-item {
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .experience-item::before, .education-item::before, .project-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            background: #3498db;
+            border-radius: 50%;
+        }
+        
+        .job-title {
+            font-weight: 700;
+            font-size: 1.1em;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+        
+        .company {
+            font-weight: 600;
+            color: #3498db;
+            margin-bottom: 3px;
+        }
+        
+        .date {
+            color: #7f8c8d;
+            font-style: italic;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+        }
+        
+        .job-description {
+            color: #555;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+        
+        .responsibilities {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .responsibilities li {
+            margin-bottom: 6px;
+            padding-left: 20px;
+            position: relative;
+            color: #555;
+        }
+        
+        .responsibilities li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        
+        .skill-item {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        
+        .skill-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .interests-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .interests-list li {
+            background: white;
+            margin-bottom: 8px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border-left: 3px solid #3498db;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .certifications-item {
+            background: #e8f4fd;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .cert-title {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+        
+        .cert-status {
+            color: #f39c12;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+        
+        .reference-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+        }
+        
+        .ref-name {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 3px;
+        }
+        
+        .ref-title {
+            color: #3498db;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .ref-company {
+            color: #7f8c8d;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        
+        .ref-contact {
+            font-size: 0.85em;
+            color: #555;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .achievement-badge {
+            background: #27ae60;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .cv-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .header::before {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .name {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="name">LINCOLN MOTIWA CASETTE</h1>
+                <p class="title">Systems Administrator | B.Tech Electronic Engineering</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span>+263 785 186 616</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>✉️</span>
+                        <span>lincolnmotiwac@gmail.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📍</span>
+                        <span>2117 Magamba, Rusape, Zimbabwe</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <section class="section">
+                    <h3 class="section-title">CORE COMPETENCIES</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">Systems Administration</div>
+                        <div class="skill-item">Active Directory Management</div>
+                        <div class="skill-item">Network Configuration</div>
+                        <div class="skill-item">Server Management</div>
+                        <div class="skill-item">Backup & Recovery</div>
+                        <div class="skill-item">Virtualization</div>
+                        <div class="skill-item">Windows/Linux Systems</div>
+                        <div class="skill-item">IT Support & Troubleshooting</div>
+                        <div class="skill-item">Software Development</div>
+                        <div class="skill-item">Network Security</div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3 class="section-title">EDUCATION</h3>
+                    <div class="education-item">
+                        <div class="job-title">B.Tech Electronic Engineering</div>
+                        <div class="company">Harare Institute of Technology</div>
+                        <div class="date">2018 - 2022 | Degree Class: 2.1</div>
+                    </div>
+                    <div class="education-item">
+                        <div class="job-title">Advanced Level Certificate</div>
+                        <div class="company">Marange High School, Mutare</div>
+                        <div class="date">2017 | 4 A-Level Subjects</div>
+                    </div>
+                    <div class="education-item">
+                        <div class="job-title">Ordinary Level Certificate</div>
+                        <div class="company">Marange High School, Mutare</div>
+                        <div class="date">2015 | 10 Subjects</div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3 class="section-title">CERTIFICATIONS</h3>
+                    <div class="certifications-item">
+                        <div class="cert-title">Cisco Certified Network Associate (CCNA)</div>
+                        <div class="cert-status">In Progress</div>
+                    </div>
+                    <div class="certifications-item">
+                        <div class="cert-title">Introduction to Cybersecurity</div>
+                        <div class="cert-status">In Progress</div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h3 class="section-title">TECHNICAL INTERESTS</h3>
+                    <ul class="interests-list">
+                        <li>Artificial Intelligence</li>
+                        <li>Robotics & Automation</li>
+                        <li>Cybersecurity</li>
+                        <li>Cloud Computing</li>
+                        <li>Emerging Technologies</li>
+                    </ul>
+                </section>
+            </aside>
+
+            <main class="content">
+                <section class="section">
+                    <h2 class="section-title">PROFESSIONAL PROFILE</h2>
+                    <div class="highlight-box">
+                        <strong>Results-oriented Systems Administrator with 2+ years of hands-on experience in IT infrastructure management, specializing in financial services sector requirements.</strong>
+                    </div>
+                    <p class="profile-text">
+                        Dynamic Electronic Engineering graduate with proven expertise in systems administration, Active Directory management, and network infrastructure. Demonstrated success in managing complex IT environments across healthcare research, technology consulting, and software development sectors. Strong problem-solving abilities combined with innovative thinking and a commitment to implementing robust IT solutions that enhance organizational efficiency and security. Currently advancing skills through CCNA and cybersecurity certifications to meet the evolving demands of modern IT infrastructure.
+                    </p>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">PROFESSIONAL EXPERIENCE</h2>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">IT & Electrical Systems Engineer</div>
+                        <div class="company">TronicVolt Autonetics</div>
+                        <div class="date">2022 - 2024</div>
+                        <p class="job-description">Led comprehensive IT infrastructure management for technology consulting firm specializing in automation and electrical systems.</p>
+                        <ul class="responsibilities">
+                            <li>Designed, installed, and configured Windows/Linux servers, network devices, and firewall systems ensuring 99.8% uptime</li>
+                            <li>Administered Active Directory environments, managing user accounts, group policies, and security protocols</li>
+                            <li>Implemented backup and recovery solutions, conducting regular disaster recovery tests and maintaining comprehensive system documentation</li>
+                            <li>Provided Level 2/3 technical support to 50+ users, resolving hardware and software issues with average resolution time of 2 hours</li>
+                            <li>Optimized system performance through automation scripts and monitoring tools, reducing manual intervention by 40%</li>
+                            <li>Managed software deployment and updates across multiple workstations and servers</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">IT Intern</div>
+                        <div class="company">Zvitambo Institute for Maternal & Child Health Research</div>
+                        <div class="date">2021 - 2022</div>
+                        <p class="job-description">Supported IT operations for leading maternal and child health research organization with focus on data security and system reliability.</p>
+                        <ul class="responsibilities">
+                            <li>Assisted in Active Directory and Windows Server administration, managing user accounts and permissions for research staff</li>
+                            <li>Performed LAN troubleshooting and network optimization, maintaining stable connectivity for critical research data systems</li>
+                            <li>Configured and maintained email systems, intranet platforms, and payroll software ensuring HIPAA compliance</li>
+                            <li>Implemented security protocols and system monitoring procedures for sensitive health research data</li>
+                            <li>Provided end-user training and technical support for research applications and office productivity software</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-title">Software Developer & Marketing Assistant</div>
+                        <div class="company">Artworld Zimbabwe</div>
+                        <div class="date">2017 - 2018</div>
+                        <p class="job-description">Developed custom software solutions and managed digital marketing initiatives for education and business management systems.</p>
+                        <ul class="responsibilities">
+                            <li>Designed and developed school management systems and business administration software using modern programming frameworks</li>
+                            <li>Created responsive websites with optimized user interfaces, improving client engagement by 35%</li>
+                            <li>Conducted comprehensive market research to support product development and strategic business decisions</li>
+                            <li>Managed software deployment and provided technical support to educational institutions</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">KEY PROJECTS</h2>
+                    
+                    <div class="project-item">
+                        <div class="job-title">Miner Health Monitoring Helmet (MHMH) <span class="achievement-badge">Innovation Award</span></div>
+                        <ul class="responsibilities">
+                            <li>Engineered IoT-based safety system with real-time health monitoring and environmental sensors</li>
+                            <li>Integrated alert mechanisms for immediate emergency response, potentially saving lives in hazardous mining environments</li>
+                            <li>Overcame complex hardware-software integration challenges, demonstrating advanced problem-solving skills</li>
+                            <li>Implemented wireless communication protocols for reliable data transmission in underground conditions</li>
+                        </ul>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="job-title">TronicVolt Autonetics Corporate Website (tronicvolt.co.zw)</div>
+                        <ul class="responsibilities">
+                            <li>Designed and developed full-stack web solution showcasing company services and technical capabilities</li>
+                            <li>Implemented responsive design principles ensuring optimal user experience across all devices</li>
+                            <li>Integrated content management system enabling easy updates and maintenance</li>
+                            <li>Enhanced company's digital presence and lead generation through strategic SEO implementation</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">REFERENCES</h2>
+                    
+                    <div class="reference-item">
+                        <div class="ref-name">Eng. P.B. Musiiwa</div>
+                        <div class="ref-title">Chairman</div>
+                        <div class="ref-company">Harare Institute of Technology</div>
+                        <div class="ref-contact">📱 +263 775 716 646 | ✉️ pbmusiiwa@hit.ac.zw</div>
+                    </div>
+
+                    <div class="reference-item">
+                        <div class="ref-name">Mr. T. Chidawanyika</div>
+                        <div class="ref-title">IT Manager</div>
+                        <div class="ref-company">Zvitambo Institute for Maternal & Child Health Research</div>
+                        <div class="ref-contact">📱 +263 787 979 250 | ✉️ t.chidawanyika@zvitambo.com</div>
+                    </div>
+
+                    <div class="reference-item">
+                        <div class="ref-name">Ms. R. Muzata</div>
+                        <div class="ref-title">Projects Engineer</div>
+                        <div class="ref-company">TronicVolt Autonetics</div>
+                        <div class="ref-contact">📱 +263 785 705 778 | ✉️ rmuzata@tronicvolt.co.zw</div>
+                    </div>
+
+                    <div class="reference-item">
+                        <div class="ref-name">Mr. F. Mudziki</div>
+                        <div class="ref-title">Managing Director</div>
+                        <div class="ref-company">Artworld Zimbabwe</div>
+                        <div class="ref-contact">📱 +263 775 987 205 | ✉️ artworldzim@gmail.com</div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
